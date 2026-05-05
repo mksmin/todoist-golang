@@ -17,3 +17,22 @@ env-cleanup:
   else \
     echo "Очистка окружения отменена"; \
   fi
+
+migrate-create seq:
+    @MSYS_NO_PATHCONV=1 docker compose run --rm todoapp-pg-migrate \
+      create \
+      -ext sql \
+      -dir /migrations \
+      -seq "{{ seq }}"
+
+migrate-up count="":
+  @just migrate-action "up {{count}}"
+
+migrate-down count="":
+  @just migrate-action "down {{count}}"
+
+migrate-action action:
+  @MSYS_NO_PATHCONV=1 docker compose run --rm todoapp-pg-migrate \
+  -path /migrations \
+  -database "postgres://$POSTGRES_USER:$POSTGRES_PASSWORD@todoapp-pg:5432/$POSTGRES_DB?sslmode=disable" \
+  {{action}}
