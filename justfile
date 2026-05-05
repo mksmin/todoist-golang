@@ -2,6 +2,9 @@ set dotenv-load := true
 
 export PROJECT_ROOT := justfile_directory()
 
+default:
+  @just --list
+
 env-up:
   docker compose up -d todoapp-pg
 
