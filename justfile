@@ -21,6 +21,12 @@ env-cleanup:
     echo "Очистка окружения отменена"; \
   fi
 
+env-port-forward:
+  @docker compose up -d port-forwarder
+
+env-port-close:
+  @docker compose down port-forwarder
+
 migrate-create seq:
     @MSYS_NO_PATHCONV=1 docker compose run --rm todoapp-pg-migrate \
       create \
